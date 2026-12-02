@@ -1,13 +1,6 @@
 import 'package:advent_of_code_2026/input_reader.dart';
 
-void main() {
-  print(doItPart1("day_1/input_1.txt"));
-  print(doItPart1("day_1/input_2.txt"));
-  print(doItPart2("day_1/input_1.txt"));
-  print(doItPart2("day_1/input_2.txt"));
-}
-
-int doItPart1(String inputPath) {
+int part1(String inputPath) {
   List<MapEntry<int, int>> sortedIds = sortInput(inputPath);
 
   final first = sortedIds[0].key;
@@ -17,7 +10,7 @@ int doItPart1(String inputPath) {
   return first * second * third;
 }
 
-int doItPart2(String inputPath) {
+int part2(String inputPath) {
   List<MapEntry<int, int>> sortedIds = sortInput(inputPath);
 
   final first = sortedIds[sortedIds.length - 1].key;
@@ -28,8 +21,7 @@ int doItPart2(String inputPath) {
 }
 
 List<MapEntry<int, int>> sortInput(String inputPath) {
-  final input = readInputFile(inputPath);
-  print(inputPath);
+  final input = readInputFileOneItemPerRow(inputPath);
 
   final idMap = <int, int>{};
 
